@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <title>Back Gesture</title>
+    <meta
+      name="description"
+      content="Set up a real, working system-wide back gesture on iPhone."
+    />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Back Gesture" />
+    <meta name="theme-color" content="#0A84FF" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="icon" href="icons/favicon-32.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 id="topbarTitle">Home</h1>
+    </header>
+
+    <main id="panels">
+      <!-- HOME -->
+      <section class="panel" id="panel-home" data-title="Home">
+        <div class="hero">
+          <div class="hero-icon">◂</div>
+          <h2>Back Gesture</h2>
+          <p class="subtitle">A system-wide back button, iPhone-style.</p>
+        </div>
+
+        <div class="card callout">
+          <p>
+            This app can't control other apps directly — no app on iOS can. See
+            the <strong>About</strong> tab for the full explanation of what's
+            possible and why.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What this app does</h3>
+          <p>
+            iOS doesn't let any app draw a button or gesture on top of other
+            apps — that's an Android accessibility-service capability, not
+            something Apple exposes to web or native apps. What this app gives
+            you instead is a guided setup for the closest real equivalent built
+            into iOS: a custom AssistiveTouch gesture that replays the system
+            "swipe from the left edge" back gesture, triggered from a floating
+            button you can tap in any app.
+          </p>
+        </div>
+
+        <button class="primary-button" data-goto="setup">
+          Set up my back gesture ›
+        </button>
+      </section>
+
+      <!-- SETUP -->
+      <section class="panel" id="panel-setup" data-title="Setup Guide">
+        <div class="card">
+          <p>
+            This configures a real, working system-wide back gesture using
+            AssistiveTouch — an accessibility feature built into iOS. It takes
+            about a minute to set up once.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <h4>Open Settings</h4>
+              <p>Go to Settings → Accessibility → Touch → AssistiveTouch.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <h4>Turn on AssistiveTouch</h4>
+              <p>
+                A floating button now appears on top of every app — this becomes
+                your back button.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <h4>Open Custom Actions</h4>
+              <p>
+                Scroll down to "Custom Actions" and pick a trigger, e.g.
+                Single-Tap or Double-Tap.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <div>
+              <h4>Create a new gesture</h4>
+              <p>Tap "Create New Gesture…" to open the gesture recorder.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">5</span>
+            <div>
+              <h4>Record the back swipe</h4>
+              <p>
+                Starting from the very left edge of the screen, swipe right,
+                then tap Save. Name it "Back".
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">6</span>
+            <div>
+              <h4>Assign it to your trigger</h4>
+              <p>
+                Back on the Custom Actions screen, set your chosen trigger (e.g.
+                Single-Tap) to the "Back" gesture you just recorded.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">7</span>
+            <div>
+              <h4>You're done</h4>
+              <p>
+                Tap the floating AssistiveTouch button in any app — it replays
+                the edge swipe and takes you back, just like Android's gesture.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="card note">
+          <p>
+            <strong>Good to know:</strong> this gesture works in any app that
+            uses the standard iOS "swipe from edge to go back" navigation — most
+            apps do. Full-screen apps like games or custom-drawn UIs (some
+            camera or media apps) may not respond to it, since they don't
+            implement that system gesture.
+          </p>
+        </div>
+      </section>
+
+      <!-- TRY IT -->
+      <section class="panel" id="panel-try" data-title="Try It">
+        <div class="card">
+          <p>
+            This mini demo has its own back/forward history, just like a real
+            app.
+            <strong>Swipe from the left edge of your screen</strong> (Safari's
+            real system gesture) or tap the floating button below to go back —
+            no setup required, it just works.
+          </p>
+        </div>
+
+        <div class="demo-frame">
+          <div class="demo-screen" id="demo-list" data-screen="list">
+            <h4>Folders</h4>
+            <button class="list-row" data-open="detail-1">
+              📁 Screenshots ›
+            </button>
+            <button class="list-row" data-open="detail-2">
+              📁 Downloads ›
+            </button>
+            <button class="list-row" data-open="detail-3">📁 Notes ›</button>
+          </div>
+
+          <div class="demo-screen" id="demo-detail-1" data-screen="detail-1">
+            <h4>Screenshots</h4>
+            <p class="dim">42 items</p>
+            <button class="list-row" data-open="sub-1">
+              🖼️ IMG_0192.png ›
+            </button>
+          </div>
+          <div class="demo-screen" id="demo-detail-2" data-screen="detail-2">
+            <h4>Downloads</h4>
+            <p class="dim">7 items</p>
+            <button class="list-row" data-open="sub-2">📄 invoice.pdf ›</button>
+          </div>
+          <div class="demo-screen" id="demo-detail-3" data-screen="detail-3">
+            <h4>Notes</h4>
+            <p class="dim">3 items</p>
+            <button class="list-row" data-open="sub-3">
+              📝 Grocery list ›
+            </button>
+          </div>
+
+          <div class="demo-screen" id="demo-sub-1" data-screen="sub-1">
+            <h4>IMG_0192.png</h4>
+            <p class="dim">
+              You're two levels deep. Swipe from the left edge to go back.
+            </p>
+          </div>
+          <div class="demo-screen" id="demo-sub-2" data-screen="sub-2">
+            <h4>invoice.pdf</h4>
+            <p class="dim">
+              You're two levels deep. Swipe from the left edge to go back.
+            </p>
+          </div>
+          <div class="demo-screen" id="demo-sub-3" data-screen="sub-3">
+            <h4>Grocery list</h4>
+            <p class="dim">
+              You're two levels deep. Swipe from the left edge to go back.
+            </p>
+          </div>
+
+          <button
+            class="assistive-touch-button"
+            id="assistiveTouchBtn"
+            aria-label="Go back"
+          >
+            ‹
+          </button>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="panel" id="panel-about" data-title="About">
+        <div class="card">
+          <h3>Why isn't this automatic?</h3>
+          <p>
+            Android's universal back gesture is possible because Android lets an
+            app register as an Accessibility Service, which can draw overlays on
+            top of other apps and intercept system-wide gestures. iOS has no
+            equivalent public API — every app (and every web page) runs
+            sandboxed, and none of them, including this one, can draw over or
+            send touches into another app's UI. That's true even for apps
+            distributed outside the App Store, unless the device is jailbroken.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What actually works</h3>
+          <p>
+            ✅ AssistiveTouch custom gesture — a floating button that replays
+            the system edge-swipe-back gesture in whatever app is frontmost.
+            Built into iOS, no jailbreak needed.
+          </p>
+          <p>
+            ✅ This app's own "Try It" demo — a real universal back gesture for
+            its own screens, because it's all inside this page's own history.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What isn't possible without a jailbreak</h3>
+          <p>
+            ❌ A button or gesture that overlays and controls other apps' or
+            websites' navigation directly, the way Android accessibility
+            services can.
+          </p>
+        </div>
+
+        <div class="card meta">
+          <p>Back Gesture · Version 1.0</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home" aria-label="Home">
+        <span class="tab-icon">⌂</span><span>Home</span>
+      </button>
+      <button class="tab" data-tab="setup" aria-label="Setup">
+        <span class="tab-icon">☝︎</span><span>Setup</span>
+      </button>
+      <button class="tab" data-tab="try" aria-label="Try It">
+        <span class="tab-icon">▣</span><span>Try It</span>
+      </button>
+      <button class="tab" data-tab="about" aria-label="About">
+        <span class="tab-icon">ⓘ</span><span>About</span>
+      </button>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
